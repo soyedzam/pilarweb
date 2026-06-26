@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro';
+
+const pilares = [
+  ['Fiscal', 'Riesgo ante el SAT: discrepancias, deducciones, cumplimiento 32-D.', '/diagnostico-fiscal-empresa'],
+  ['Laboral', 'Demandas, NOM-037, reparto de utilidades, subcontratación.', '/diagnostico-laboral-empresa'],
+  ['Contable', 'Contabilidad electrónica, CFDI, cierres y conciliaciones.', '/diagnostico-contable-empresa'],
+  ['Jurídico', 'Contratos, sociedades, beneficiario controlador.', '/diagnostico-juridico-empresa'],
+  ['Patrimonial', 'Blindaje del patrimonio personal frente a la empresa.', '/diagnostico-patrimonial-empresa'],
+];
+
+const nodos = [
+  ['PYME', 'PILAR PyME', 'El diagnóstico ancla para empresas en operación.', '/pyme', false],
+  ['SELLERS', 'PILAR Sellers', 'Para vendedores de e-commerce y marketplaces.', '/sellers', false],
+  ['REAL', 'PILAR Real', 'Para el sector inmobiliario y desarrolladores.', '/real', false],
+  ['HEALTH', 'PILAR Health', 'Para clínicas y consultorios. Próximamente.', '/health', true],
+  ['FISCAL PREMIUM', 'Fiscal Premium', 'Diagnóstico fiscal de alta complejidad. Próximamente.', '/fiscal-premium', true],
+];
+---
+<Base
+  title="PILAR Empresarial · Diagnostica la salud de tu empresa y conéctate con el despacho correcto"
+  description="Check-Up gratuito en 5 min que diagnostica tus riesgos fiscal, laboral, contable, jurídico y patrimonial, y te conecta con el despacho aliado verificado para tu giro. Sin compromiso."
+  canonical="/"
+  ogTitle="¿Qué tan sana está tu empresa? Descúbrelo gratis"
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow on-dark rise">Marketplace B2B2B · México</span>
+        <h1 class="rise d1">¿Qué tan sana está <span class="hl">tu empresa</span>?</h1>
+        <p class="hero-sub rise d2">Un Check-Up de 5 minutos diagnostica tu riesgo en 5 pilares y te conecta con el despacho aliado verificado correcto para tu caso.</p>
+        <div class="hero-cta rise d3">
+          <a href="/checkup" class="btn btn-primary" data-cta="hero">Hacer mi Check-Up gratis</a>
+          <a href="/como-funciona" class="btn btn-ghost">Cómo funciona</a>
+        </div>
+        <div class="trust rise d4">
+          <span>✔ Gratis y sin compromiso</span>
+          <span>✔ Resultado en 5 minutos</span>
+          <span>✔ Despachos aliados verificados</span>
+        </div>
+      </div>
+      <div class="gauge-card rise d2">
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 220 130" width="230" aria-hidden="true">
+            <path d="M15 120 A95 95 0 0 1 205 120" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16" stroke-linecap="round"/>
+            <path d="M15 120 A95 95 0 0 1 205 120" fill="none" stroke="#B3D800" stroke-width="16" stroke-linecap="round" stroke-dasharray="339" stroke-dashoffset="120"/>
+          </svg>
+          <div class="gauge-num">68<small>Score de salud</small></div>
+        </div>
+        <p class="cap">Ejemplo de Tu Salud Empresarial</p>
+        <div class="pillchips">
+          <span class="pillchip">Fiscal</span><span class="pillchip">Laboral</span><span class="pillchip">Contable</span><span class="pillchip">Jurídico</span><span class="pillchip">Patrimonial</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TLDR / AEO -->
+  <div class="wrap">
+    <div class="tldr rise">
+      <p class="lbl">En corto</p>
+      <p>PILAR <strong>diagnostica</strong> la salud de tu empresa en 5 pilares, <strong>cuantifica</strong> tu riesgo con un Score de 0 a 100, y te <strong>conecta</strong> con el despacho aliado verificado correcto. El despacho resuelve; PILAR diagnostica y conecta.</p>
+    </div>
+  </div>
+
+  <!-- PILARES -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Los 5 pilares</span>
+        <h2>Un diagnóstico, cinco frentes de riesgo</h2>
+        <p>Cada pilar revela una zona donde tu empresa puede estar expuesta hoy sin saberlo.</p>
+      </div>
+      <div class="pilares-grid">
+        {pilares.map(([t, d, href]) => (
+          <a href={href} class="pilar-card rise">
+            <div class="ic-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M12 3v18"/></svg></div>
+            <h3>{t}</h3>
+            <p>{d}</p>
+            <span class="arrow">Ver diagnóstico →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section class="sec-navy">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow on-dark">Cómo funciona</span>
+        <h2>De la incertidumbre a una reunión calificada</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Check-Up</h3><p>Respondes el diagnóstico de 5 minutos sobre tus 5 pilares.</p></div>
+        <div class="step"><div class="n">2</div><h3>Score</h3><p>Recibes Tu Salud Empresarial cuantificada de 0 a 100.</p></div>
+        <div class="step"><div class="n">3</div><h3>Selección</h3><p>Selección humana especializada del despacho aliado correcto.</p></div>
+        <div class="step"><div class="n">4</div><h3>Reunión</h3><p>Tienes tu reunión calificada. Tú decides si contratas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NODOS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">El ecosistema</span>
+        <h2>El nodo correcto para tu negocio</h2>
+      </div>
+      <div class="nodos-grid">
+        {nodos.map(([badge, t, d, href, pronto]) => (
+          <a href={href} class={`nodo-card${pronto ? ' nodo-pronto' : ''}`}>
+            <span class="badge">{badge}</span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAD FORM -->
+  <section class="sec-dark">
+    <div class="wrap">
+      <div class="midform">
+        <h3>Empieza por tu Check-Up</h3>
+        <p>Déjanos tus datos y te guiamos a tu diagnóstico gratuito.</p>
+        <div class="fields">
+          <input type="text" id="lf-nombre" placeholder="Tu nombre" />
+          <input type="tel" id="lf-whatsapp" placeholder="WhatsApp (10 dígitos)" />
+          <input type="text" id="lf-empresa" placeholder="Empresa (opcional)" />
+          <a href="/checkup" class="btn btn-primary btn-block" data-cta="midform">Hacer mi Check-Up gratis</a>
+        </div>
+        <p class="note">Sin costo · Sin compromiso · Tus datos protegidos conforme a la LFPDPPP.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <div class="wrap">
+      <h2>Tu empresa merece un diagnóstico, no una sorpresa</h2>
+      <p>Conoce tu riesgo antes de que el SAT, una demanda o un socio lo hagan por ti.</p>
+      <div class="hero-cta">
+        <a href="/checkup" class="btn btn-primary" data-cta="final">Hacer mi Check-Up gratis</a>
+        <a href="https://wa.me/525574250656" class="btn btn-wa" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>

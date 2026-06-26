@@ -1,0 +1,39 @@
+---
+// Footer PILAR · 5 columnas + atribución canónica (Promises Framework)
+const cols = [
+  { t: 'Diagnósticos', links: [
+    ['/checkup','Check-Up'],['/diagnostico-fiscal-empresa','Fiscal'],['/diagnostico-laboral-empresa','Laboral'],
+    ['/diagnostico-contable-empresa','Contable'],['/diagnostico-juridico-empresa','Jurídico'],['/diagnostico-patrimonial-empresa','Patrimonial'],
+  ]},
+  { t: 'Soluciones', links: [
+    ['/pyme','PILAR PyME'],['/real','PILAR Real'],['/sellers','PILAR Sellers'],['/health','PILAR Health ⏳'],['/fiscal-premium','Fiscal Premium ⏳'],
+  ]},
+  { t: 'Recursos', links: [
+    ['/centro','Centro'],['/reforma-fiscal-2026','Reforma 2026'],['/historias','Historias'],['/preguntas-frecuentes','FAQ'],
+  ]},
+  { t: 'Empresa', links: [
+    ['/quienes-somos','Quiénes somos'],['/despachos-aliados','Despachos aliados'],['/como-funciona','Cómo funciona'],['/contacto','Contacto'],
+  ]},
+  { t: 'Legal', links: [
+    ['/aviso-de-privacidad','Privacidad'],['/terminos-y-condiciones','Términos'],['/politica-de-cookies','Cookies'],
+  ]},
+];
+---
+<footer>
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem 1rem;margin-bottom:2rem">
+      {cols.map((c) => (
+        <div>
+          <p style="font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6b7290;margin-bottom:.7rem">{c.t}</p>
+          <div style="display:grid;gap:.4rem;font-size:.85rem">
+            {c.links.map(([href, label]) => <a href={href} style="color:#cfd6ea">{label}</a>)}
+          </div>
+        </div>
+      ))}
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.07);padding-top:1.2rem">
+      <p class="foot-legal">Designed by <a href="https://soullensstudios.live" target="_blank" rel="noopener">Soul Lens</a> · Powered by <a href="https://xplorerstartups.ai" target="_blank" rel="noopener">Xplorers Startups</a></p>
+      <p class="foot-legal" style="margin-top:.4rem;opacity:.8">PILAR diagnostica, cuantifica y conecta. La atención de cada caso corresponde al despacho aliado verificado.</p>
+    </div>
+  </div>
+</footer>

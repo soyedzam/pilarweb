@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  announce?: boolean;
+  sticky?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogTitle,
+  ogDescription,
+  ogImage = '/assets/og-pilar.jpg',
+  announce = true,
+  sticky = true,
+} = Astro.props;
+
+const SITE = 'https://pilarempresarial.mx';
+const canon = canonical
+  ? (canonical.startsWith('http') ? canonical : new URL(canonical, SITE).href)
+  : new URL(Astro.url.pathname, SITE).href.replace(/\/$/, '') || SITE + '/';
+const ogImg = ogImage.startsWith('http') ? ogImage : SITE + ogImage;
+
+const orgSchema = {
+  '@context': 'https://schema.org', '@type': 'Organization', name: 'PILAR Empresarial', alternateName: 'PILAR',
+  url: SITE, logo: SITE + '/assets/logo-pilar.png',
+  description: 'PILAR diagnostica la salud empresarial de PyMEs mexicanas en 5 pilares (fiscal, laboral, contable, jurídico y patrimonial) y las conecta con despachos aliados verificados.',
+  areaServed: { '@type': 'Country', name: 'México' },
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', availableLanguage: 'Spanish', url: 'https://wa.me/525574250656' },
+  sameAs: [],
+};
+const siteSchema = {
+  '@context': 'https://schema.org', '@type': 'WebSite', name: 'PILAR Empresarial', url: SITE, inLanguage: 'es-MX',
+  potentialAction: { '@type': 'SearchAction', target: SITE + '/centro?q={search_term_string}', 'query-input': 'required name=search_term_string' },
+};
+---
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canon} />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta name="theme-color" content="#1A2348" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="es_MX" />
+<meta property="og:site_name" content="PILAR Empresarial" />
+<meta property="og:title" content={ogTitle ?? title} />
+<meta property="og:description" content={ogDescription ?? description} />
+<meta property="og:url" content={canon} />
+<meta property="og:image" content={ogImg} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={ogImg} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="/assets/favicon-180.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
+<script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WNWC499F');</script>
+<slot name="head" />
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WNWC499F" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+{announce && (
+<div class="announce" id="announce">
+  Reforma Fiscal 2026 en vigor · <strong>El SAT cruza más datos que nunca.</strong> Conoce tu riesgo antes que ellos.
+  <button aria-label="Cerrar aviso" onclick="document.getElementById('announce').remove()">×</button>
+</div>
+)}
+
+<Nav />
+
+<main>
+  <slot />
+</main>
+
+<Footer />
+
+{sticky && (
+<div class="sticky-cta">
+  <a href="/checkup" class="btn btn-primary" data-cta="sticky-checkup">Check-Up gratis</a>
+  <a href="https://wa.me/525574250656" class="btn btn-wa" data-cta="sticky-wa" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+)}
+
+<script is:inline src="/leads.js"></script>
+</body>
+</html>
